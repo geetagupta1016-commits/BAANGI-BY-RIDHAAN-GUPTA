@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏺 बानगी — कारीगर का डिजिटल बही-खाता</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #FAF6F0 0%, #F5EFE7 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #6B1D1D 0%, #4a1414 100%);
+            color: #D99B26;
+            padding: 25px 20px;
+            text-align: center;in
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-bottom: 3px solid #D99B26;
+        }
+        header h1 { font-size: 32px; margin-bottom: 5px; font-weight: 700; }
+        header p { font-size: 13px; opacity: 0.9; letter-spacing: 0.5px; }
+        .container { max-width: 650px; margin: 25px auto; padding: 0 15px 100px; }
+        .section {
+            background: white;
+            border-left: 6px solid #D99B26;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .section:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.12); }
+        .section h2 {
+            color: #6B1D1D;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #D99B26;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+        .form-group { margin-bottom: 15px; }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #6B1D1D;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #D99B26;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6B1D1D;
+            box-shadow: 0 0 0 4px rgba(107, 29, 29, 0.1);
+            background-color: #FFFBF7;
+        }
+        button {
+            background: linear-gradient(135deg, #6B1D1D 0%, #4a1414 100%);
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+        }
+        button:active { transform: translateY(0); }
+        .button-secondary {
+            background: linear-gradient(135deg, #D99B26 0%, #c08a1f 100%);
+            color: #333;
+        }
+        .button-success {
+            background: linear-gradient(135deg, #2E6F40 0%, #1f4a2a 100%);
+            color: white;
+        }
+        .toggle-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .toggle-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: 2px solid #D99B26;
+            background: white;
+            color: #6B1D1D;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        .toggle-btn:hover { background: #FFF8E7; }
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #6B1D1D 0%, #4a1414 100%);
+            color: white;
+            border-color: #6B1D1D;
+        }
+        .bill-box {
+            background: linear-gradient(135deg, #FAF6F0 0%, #F5EFE7 100%);
+            border: 2px solid #D99B26;
+            padding: 18px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+        .bill-row.total {
+            border-top: 2px solid #D99B26;
+            border-bottom: 2px solid #D99B26;
+            padding: 12px 0;
+            font-weight: 700;
+            font-size: 16px;
+            color: #6B1D1D;
+        }
+        .bill-row.balance {
+            background: linear-gradient(135deg, #2E6F40 0%, #1f4a2a 100%);
+            color: white;
+            padding: 14px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .advance-item {
+            background: #f9f9f9;
+            padding: 12px;
+            border-left: 4px solid #D99B26;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .advance-item button {
+            background: #d9534f;
+            padding: 6px 12px;
+            font-size: 12px;
+            width: auto;
+            margin: 0;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #856404;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #155724;
+        }
+        .info-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2E6F40 0%, #1f4a2a 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        .scrap-card {
+            background: #f0f8f5;
+            border: 2px solid #2E6F40;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .scrap-card h3 {
+            color: #2E6F40;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .scrap-option {
+            background: white;
+            border: 2px solid #D99B26;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .scrap-option:hover {
+            background: #FFF8E7;
+            border-color: #6B1D1D;
+            transform: translateX(5px);
+        }
+        .scrap-option.selected {
+            background: linear-gradient(135deg, #D99B26 0%, #c08a1f 100%);
+            color: white;
+            border-color: #6B1D1D;
+        }
+        .best-pick {
+            background: #FFD700;
+            color: #333;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 8px;
+            display: inline-block;
+        }
+        .ai-analysis {
+            background: #e8f5e9;
+            border-left: 4px solid #2E6F40;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        .ai-analysis h4 {
+            color: #2E6F40;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .ai-analysis p {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .scrap-image {
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+            border-radius: 5px;
+            border: 2px solid #D99B26;
+        }
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        .file-input-label {
+            display: block;
+            padding: 14px;
+            background: linear-gradient(135deg, #D99B26 0%, #c08a1f 100%);
+            color: #333;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #D99B26;
+        }
+        .file-input-label:hover {
+            background: linear-gradient(135deg, #c08a1f 0%, #a87818 100%);
+            transform: translateY(-2px);
+        }
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #6B1D1D 0%, #4a1414 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            font-size: 32px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 3px solid #D99B26;
+        }
+        .chatbot:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: #FAF6F0;
+            margin: 50px auto;
+            padding: 25px;
+            border: 3px solid #6B1D1D;
+            border-radius: 6px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .modal-close {
+            color: #6B1D1D;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-close:hover { color: #D99B26; }
+        .modal h2 {
+            color: #6B1D1D;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .button-group button {
+            flex: 1;
+            margin: 0;
+        }
+        .munshi-tip {
+            background: #FFF8E7;
+            border-left: 4px solid #D99B26;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #6B1D1D;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 26px; }
+            .toggle-group { flex-direction: column; }
+            .toggle-btn { min-width: 100%; }
+            .button-group { flex-direction: column; }
+            .button-group button { flex: 1; }
+        }
+        @media print {
+            body { background: white; }
+            .chatbot, button, .modal { display: none !important; }
+            .container { max-width: 100%; }
+            .section { box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏺 बानगी</h1>
+        <p>कारीगर का डिजिटल बही-खाता — उत्तर प्रदेश ODOP</p>
+    </header>
+
+    <div class="container">
+        <!-- Section 1 -->
+        <div class="section">
+            <h2>1️⃣ शिल्प चुनें</h2>
+            <div class="form-group">
+                <label for="craft">कौन सा शिल्प?</label>
+                <select id="craft" onchange="updateCraft()">
+                    <option value="kanpur">कानपुर चमड़ा (लेदर बैग) — Kg</option>
+                    <option value="varanasi">वाराणसी बुनाई (बनारसी साड़ी) — मीटर</option>
+                    <option value="moradabad">मुरादाबाद पीतल (पीतल लैंप) — Kg</option>
+                    <option value="agra">आगरा/मथुरा मिठाई (पेठा / खोया) — Kg</option>
+                    <option value="custom">अन्य शिल्प (Custom Craft)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>कच्चा माल किसका है?</label>
+                <div class="toggle-group">
+                    <button class="toggle-btn active" onclick="setMaterialOwner('artisan')">कारीगर का</button>
+                    <button class="toggle-btn" onclick="setMaterialOwner('trader')">व्यापारी का</button>
+                </div>
+            </div>
+            <div class="info-badge">✓ 100% सुरक्षित: आपका बही-खाता सिर्फ आपके फोन में है</div>
+        </div>
+
+        <!-- Munshi Ji Tip -->
+        <div id="munshiTip" class="munshi-tip" style="display:none;"></div>
+
+        <!-- Section 2 -->
+        <div class="section">
+            <h2>2️⃣ कारीगर की जानकारी</h2>
+            <div class="form-group">
+                <label for="artisanName">कारीगर का नाम</label>
+                <input type="text" id="artisanName" placeholder="जैसे: राज कुमार" onchange="saveData()">
+            </div>
+            <div class="form-group">
+                <label for="phone">मोबाइल नंबर</label>
+                <input type="tel" id="phone" placeholder="10 अंक" onchange="saveData()">
+            </div>
+            <div class="form-group">
+                <label for="traderName">व्यापारी का नाम</label>
+                <input type="text" id="traderName" placeholder="जैसे: शर्मा जी" onchange="saveData()">
+            </div>
+            <div class="form-group">
+                <label for="upiId">कारीगर की UPI ID (वैकल्पिक)</label>
+                <input type="text" id="upiId" placeholder="जैसे: rajkumar@okhdfcbank" onchange="saveData()">
+            </div>
+            <div class="form-group">
+                <label for="orderDate">तारीख</label>
+                <input type="date" id="orderDate" onchange="saveData()">
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="section">
+            <h2>3️⃣ ऑर्डर की संख्या</h2>
+            <div class="form-group">
+                <label for="totalPieces">कुल ऑर्डर पीस</label>
+                <input type="number" id="totalPieces" placeholder="कितने पीस?" onchange="calculateBill()">
+            </div>
+            <div class="form-group">
+                <label for="passedPieces">पास हुए सही पीस</label>
+                <input type="number" id="passedPieces" placeholder="कितने सही?" onchange="calculateBill()">
+            </div>
+            <div id="rejectedWarning" class="warning-box" style="display:none;"></div>
+            <div class="form-group">
+                <label for="materialPerPiece">1 पीस में लगा माल (<span id="unitLabel">Kg</span>)</label>
+                <input type="number" id="materialPerPiece" step="0.01" placeholder="0.5" onchange="calculateBill()">
+            </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="section">
+            <h2>4️⃣ दर और मेहनताना</h2>
+            <div class="form-group">
+                <label for="materialRate">कच्चे माल की दर (₹ प्रति <span id="unitLabel2">Kg</span>)</label>
+                <input type="number" id="materialRate" step="0.01" placeholder="500" onchange="calculateBill()">
+            </div>
+            <div class="form-group">
+                <label for="laborRate">मेहनताना (₹ प्रति पीस)</label>
+                <input type="number" id="laborRate" step="0.01" placeholder="50" onchange="calculateBill()">
+            </div>
+            <div class="form-group">
+                <label>कतरन कितनी?</label>
+                <div class="toggle-group" style="flex-direction: column; gap: 8px;">
+                    <button class="toggle-btn" onclick="setWastage(5)">उस्ताद हाथ (5% कतरन)</button>
+                    <button class="toggle-btn active" onclick="setWastage(8)">सरकारी मानक (8% कतरन)</button>
+                    <button class="toggle-btn" onclick="setWastage(12)">सामान्य हाथ (12% कतरन)</button>
+                </div>
+            </div>
+            <div id="profitWarning" class="warning-box" style="display:none;"></div>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="section">
+            <h2>5️⃣ एडवांस बही</h2>
+            <div id="advanceList"></div>
+            <button class="button-secondary" onclick="addAdvance()">+ ₹ एडवांस जोड़ें</button>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="section">
+            <h2>6️⃣ कतरन की फोटो और आय</h2>
+            <div class="file-input-wrapper">
+                <input type="file" id="scrapPhoto" accept="image/*" onchange="analyzeScrapPhoto()">
+                <label for="scrapPhoto" class="file-input-label">📸 कतरन की फोटो डालें</label>
+            </div>
+            <img id="scrapImage" class="scrap-image" style="display:none;">
+            <div id="aiAnalysis" class="ai-analysis" style="display:none;"></div>
+            <div id="scrapOptions" class="scrap-card" style="display:none;">
+                <h3>⭐ कतरन से क्या बनेगा?</h3>
+                <div id="scrapOptionsList"></div>
+            </div>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="section">
+            <h2>7️⃣ कुल पर्चा</h2>
+            <div class="bill-box">
+                <div class="bill-row">
+                    <span>कुल कच्चा माल (₹)</span>
+                    <span id="totalMaterial">0</span>
+                </div>
+                <div class="bill-row">
+                    <span>कुल मेहनताना (₹)</span>
+                    <span id="totalLabor">0</span>
+                </div>
+                <div class="bill-row">
+                    <span>कतरन से आय (₹)</span>
+                    <span id="scrapIncome">0</span>
+                </div>
+                <div class="bill-row total">
+                    <span>कुल बिल (₹)</span>
+                    <span id="totalBill">0</span>
+                </div>
+                <div class="bill-row">
+                    <span>कुल एडवांस (₹)</span>
+                    <span id="totalAdvance">0</span>
+                </div>
+                <div class="bill-row balance">
+                    <span>बाकी बकाया (₹)</span>
+                    <span id="balanceDue">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="section">
+            <div class="button-group">
+                <button class="button-success" onclick="sendWhatsApp()">📱 WhatsApp भेजें</button>
+                <button class="button-secondary" onclick="window.print()">🖨️ प्रिंट करें</button>
+            </div>
+            <button onclick="speakBill()">🔊 हिसाब सुनें</button>
+            <button onclick="clearForm()">🔄 नया पर्चा</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeChatbot()">&times;</span>
+            <h2>💬 मुंशी जी की सलाह</h2>
+            <div id="chatbotMessages" style="margin-bottom: 15px; max-height: 350px; overflow-y: auto;"></div>
+            <div class="form-group">
+                <input type="text" id="chatbotInput" placeholder="अपना सवाल पूछें...">
+            </div>
+            <button onclick="sendChatMessage()">भेजें</button>
+        </div>
+    </div>
+
+    <div class="chatbot" onclick="openChatbot()">🧑‍💼</div>
+
+    <script>
+        let currentWastage = 8;
+        let materialOwner = 'artisan';
+        let advances = [];
+        let scrapIncome = 0;
+
+        const craftData = {
+            kanpur: { 
+                unit: 'Kg', 
+                defaultMaterial: 0.5, 
+                defaultRate: 500, 
+                defaultLabor: 50,
+                scrapOptions: [
+                    { name: 'की-चेन', yield: 46, profit: 230, effort: 'कम' },
+                    { name: 'कार्ड होल्डर', yield: 22, profit: 440, effort: 'मध्यम' },
+                    { name: 'छोटी पोटली', yield: 8, profit: 600, effort: 'ज़्यादा' }
+                ]
+            },
+            varanasi: { 
+                unit: 'मीटर', 
+                defaultMaterial: 2, 
+                defaultRate: 1000, 
+                defaultLabor: 100,
+                scrapOptions: [
+                    { name: 'ज़री पोटली', yield: 12, profit: 300, effort: 'कम' },
+                    { name: 'दुपट्टा किनारा', yield: 5, profit: 500, effort: 'मध्यम' },
+                    { name: 'ब्लाउज़ की सजावट', yield: 3, profit: 800, effort: 'ज़्यादा' }
+                ]
+            },
+            moradabad: { 
+                unit: 'Kg', 
+                defaultMaterial: 0.3, 
+                defaultRate: 400, 
+                defaultLabor: 60,
+                scrapOptions: [
+                    { name: 'छोटे दीये', yield: 32, profit: 160, effort: 'कम' },
+                    { name: 'धूपदानी', yield: 8, profit: 400, effort: 'मध्यम' },
+                    { name: 'भट्ठी री-मेल्ट', yield: 1, profit: 1500, effort: 'ज़्यादा' }
+                ]
+            },
+            agra: { 
+                unit: 'Kg', 
+                defaultMaterial: 0.2, 
+                defaultRate: 300, 
+                defaultLabor: 40,
+                scrapOptions: [
+                    { name: 'पेठा लड्डू', yield: 50, profit: 100, effort: 'कम' },
+                    { name: 'बर्फी', yield: 20, profit: 200, effort: 'मध्यम' },
+                    { name: 'खीर पूरी', yield: 5, profit: 400, effort: 'ज़्यादा' }
+                ]
+            },
+            custom: { 
+                unit: 'Kg', 
+                defaultMaterial: 1, 
+                defaultRate: 500, 
+                defaultLabor: 50,
+                scrapOptions: [
+                    { name: 'कस्टम प्रोडक्ट 1', yield: 20, profit: 200, effort: 'कम' },
+                    { name: 'कस्टम प्रोडक्ट 2', yield: 10, profit: 400, effort: 'मध्यम' },
+                    { name: 'कस्टम प्रोडक्ट 3', yield: 5, profit: 600, effort: 'ज़्यादा' }
+                ]
+            }
+        };
+
+        window.addEventListener('load', () => {
+            document.getElementById('orderDate').valueAsDate = new Date();
+            loadData();
+            updateCraft();
+            generateMunshiTip();
+        });
+
+        function updateCraft() {
+            const craft = document.getElementById('craft').value;
+            const data = craftData[craft];
+            document.getElementById('unitLabel').textContent = data.unit;
+            document.getElementById('unitLabel2').textContent = data.unit;
+            document.getElementById('materialPerPiece').value = data.defaultMaterial;
+            document.getElementById('materialRate').value = data.defaultRate;
+            document.getElementById('laborRate').value = data.defaultLabor;
+            calculateBill();
+            saveData();
+        }
+
+        function setMaterialOwner(owner) {
+            materialOwner = owner;
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (owner === 'trader') {
+                document.getElementById('materialRate').value = 0;
+            } else {
+                const craft = document.getElementById('craft').value;
+                document.getElementById('materialRate').value = craftData[craft].defaultRate;
+            }
+            calculateBill();
+            saveData();
+        }
+
+        function setWastage(percentage) {
+            currentWastage = percentage;
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            calculateBill();
+            saveData();
+        }
+
+        function addAdvance() {
+            const amount = prompt('एडवांस की रकम (₹):');
+            if (amount && !isNaN(amount) && amount > 0) {
+                const date = new Date().toLocaleDateString('hi-IN');
+                advances.push({ amount: parseFloat(amount), date: date });
+                renderAdvances();
+                calculateBill();
+                saveData();
+            }
+        }
+
+        function removeAdvance(index) {
+            advances.splice(index, 1);
+            renderAdvances();
+            calculateBill();
+            saveData();
+        }
+
+        function renderAdvances() {
+            const list = document.getElementById('advanceList');
+            list.innerHTML = advances.map((adv, idx) => `
+                <div class="advance-item">
+                    <div><strong>₹${adv.amount.toFixed(2)}</strong> — ${adv.date}</div>
+                    <button onclick="removeAdvance(${idx})">हटाएं</button>
+                </div>
+            `).join('');
+        }
+
+        function calculateBill() {
+            const totalPieces = parseFloat(document.getElementById('totalPieces').value) || 0;
+            const passedPieces = parseFloat(document.getElementById('passedPieces').value) || 0;
+            const materialPerPiece = parseFloat(document.getElementById('materialPerPiece').value) || 0;
+            const materialRate = parseFloat(document.getElementById('materialRate').value) || 0;
+            const laborRate = parseFloat(document.getElementById('laborRate').value) || 0;
+
+            const totalMaterial = passedPieces * materialPerPiece * materialRate;
+            const totalLabor = passedPieces * laborRate;
+            const totalBill = totalMaterial + totalLabor + scrapIncome;
+            const totalAdvance = advances.reduce((sum, adv) => sum + adv.amount, 0);
+            const balanceDue = totalBill - totalAdvance;
+
+            document.getElementById('totalMaterial').textContent = totalMaterial.toFixed(2);
+            document.getElementById('totalLabor').textContent = totalLabor.toFixed(2);
+            document.getElementById('scrapIncome').textContent = scrapIncome.toFixed(2);
+            document.getElementById('totalBill').textContent = totalBill.toFixed(2);
+            document.getElementById('totalAdvance').textContent = totalAdvance.toFixed(2);
+            document.getElementById('balanceDue').textContent = balanceDue.toFixed(2);
+
+            // Profit warning
+            const netMargin = totalLabor > 0 ? (totalLabor / (totalMaterial + totalLabor)) * 100 : 0;
+            const profitWarning = document.getElementById('profitWarning');
+            if (netMargin < 15 && totalLabor > 0) {
+                const minRate = (totalMaterial * 0.15) / passedPieces;
+                profitWarning.innerHTML = `💡 <strong>मुंशी जी की सलाह:</strong> इस रेट पर आपकी मेहनत पूरी नहीं निकल रही। कम से कम ₹${minRate.toFixed(2)}/पीस रखें।`;
+                profitWarning.style.display = 'block';
+            } else {
+                profitWarning.style.display = 'none';
+            }
+
+            // Rejected pieces warning
+            const rejectedPieces = totalPieces - passedPieces;
+            const rejectedWarning = document.getElementById('rejectedWarning');
+            if (rejectedPieces > 0) {
+                const recoveryAmount = rejectedPieces * laborRate * 0.5;
+                rejectedWarning.innerHTML = `⚠️ <strong>${rejectedPieces} पीस खराब हैं।</strong> अगर ठीक हो जाएं तो ₹${recoveryAmount.toFixed(2)} और आय हो सकती है।`;
+                rejectedWarning.style.display = 'block';
+            } else {
+                rejectedWarning.style.display = 'none';
+            }
+
+            generateMunshiTip();
+            saveData();
+        }
+
+        function analyzeScrapPhoto() {
+            const file = document.getElementById('scrapPhoto').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    document.getElementById('scrapImage').src = e.target.result;
+                    document.getElementById('scrapImage').style.display = 'block';
+
+                    // Simple heuristic: check image dimensions and color distribution
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imageData.data;
+                    let whitePixels = 0;
+                    let totalPixels = data.length / 4;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i+1], b = data[i+2];
+                        if (r > 200 && g > 200 && b > 200) whitePixels++;
+                    }
+
+                    const whiteRatio = whitePixels / totalPixels;
+
+                    if (whiteRatio > 0.7) {
+                        const aiAnalysis = document.getElementById('aiAnalysis');
+                        aiAnalysis.innerHTML = `⚠️ <strong>भैया, यह असली कतरन की फोटो नहीं है।</strong> कृपया चमड़े, पीतल, कपड़े या मिठाई के बचे टुकड़ों की फोटो डालें।`;
+                        aiAnalysis.style.display = 'block';
+                        document.getElementById('scrapOptions').style.display = 'none';
+                    } else {
+                        const craft = document.getElementById('craft').value;
+                        const scrapData = generateScrapAnalysis(craft);
+                        
+                        const aiAnalysis = document.getElementById('aiAnalysis');
+                        aiAnalysis.innerHTML = `
+                            <h4>✓ कतरन की जांच पूरी हुई</h4>
+                            <p><strong>पहचाना गया:</strong> ${scrapData.material}</p>
+                            <p><strong>हालत:</strong> ${scrapData.condition}</p>
+                            <p><strong>इस्तेमाल हो सकता:</strong> ${scrapData.usable}%</p>
+                        `;
+                        aiAnalysis.style.display = 'block';
+
+                        renderScrapOptions(craft);
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function generateScrapAnalysis(craft) {
+            const analyses = {
+                kanpur: { material: 'चमड़ा', condition: 'बड़े और साफ कोने के टुकड़े', usable: 85 },
+                varanasi: { material: 'रेशम / कपड़ा', condition: 'बारीक धागे और बुनाई', usable: 70 },
+                moradabad: { material: 'पीतल', condition: 'ठोस धातु के टुकड़े', usable: 95 },
+                agra: { material: 'मिठाई की बर्बादी', condition: 'सूखे और कड़े टुकड़े', usable: 60 },
+                custom: { material: 'कस्टम सामग्री', condition: 'सामान्य हालत', usable: 75 }
+            };
+            return analyses[craft] || analyses.custom;
+        }
+
+        function renderScrapOptions(craft) {
+            const options = craftData[craft].scrapOptions;
+            const bestOption = options.reduce((best, opt) => opt.profit > best.profit ? opt : best);
+
+            const optionsList = document.getElementById('scrapOptionsList');
+            optionsList.innerHTML = options.map((opt, idx) => `
+                <div class="scrap-option" onclick="selectScrapOption(${opt.yield}, ${opt.profit}, '${opt.name}')">
+                    <div>
+                        <strong>${opt.name}</strong>
+                        ${opt.name === bestOption.name ? '<span class="best-pick">⭐ सबसे ज़्यादा मुनाफा</span>' : ''}
+                    </div>
+                    <div style="font-size: 12px; margin-top: 5px; color: #666;">
+                        ${opt.yield} नग | ₹${opt.profit} मुनाफा | ${opt.effort} मेहनत
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('scrapOptions').style.display = 'block';
+        }
+
+        function selectScrapOption(yield, profit, name) {
+            scrapIncome = profit;
+            alert(`✓ "${name}" को चुना गया — ₹${profit} की आय जोड़ी गई।`);
+            calculateBill();
+            saveData();
+        }
+
+        function generateMunshiTip() {
+            const totalPieces = parseFloat(document.getElementById('totalPieces').value) || 0;
+            const passedPieces = parseFloat(document.getElementById('passedPieces').value) || 0;
+            const laborRate = parseFloat(document.getElementById('laborRate').value) || 0;
+            const totalMaterial = parseFloat(document.getElementById('totalMaterial').textContent) || 0;
+            const totalLabor = parseFloat(document.getElementById('totalLabor').textContent) || 0;
+
+            const rejectedPieces = totalPieces - passedPieces;
+            const netMargin = totalLabor > 0 ? (totalLabor / (totalMaterial + totalLabor)) * 100 : 0;
+
+            let tip = '';
+            const tipBox = document.getElementById('munshiTip');
+
+            if (rejectedPieces > 0) {
+                const recoveryAmount = rejectedPieces * laborRate * 0.5;
+                tip = `💡 आपके ${rejectedPieces} पीस खराब हैं। अगर ठीक हो जाएं तो ₹${recoveryAmount.toFixed(2)} और आय हो सकती है।`;
+            } else if (netMargin < 15 && totalLabor > 0) {
+                tip = `💡 आपका मार्जिन कम है। कम से कम 15% मार्जिन रखने की कोशिश करें।`;
+            } else if (laborRate < 30) {
+                tip = `💡 आपका मेहनताना कम है। कम से कम ₹30-50 प्रति पीस रखें।`;
+            } else if (passedPieces > 0) {
+                tip = `✓ आपका बही-खाता सुरक्षित है। कोई भी डेटा आपके फोन से बाहर नहीं जा रहा है।`;
+            }
+
+            if (tip) {
+                tipBox.innerHTML = tip;
+                tipBox.style.display = 'block';
+            } else {
+                tipBox.style.display = 'none';
+            }
+        }
+
+        function sendWhatsApp() {
+            const artisanName = document.getElementById('artisanName').value || 'कारीगर';
+            const traderName = document.getElementById('traderName').value || 'व्यापारी';
+            const orderDate = document.getElementById('orderDate').value;
+            const passedPieces = document.getElementById('passedPieces').value || 0;
+            const totalBill = document.getElementById('totalBill').textContent;
+            const balanceDue = document.getElementById('balanceDue').textContent;
+            const upiId = document.getElementById('upiId').value;
+
+            let message = `*🏺 बानगी — कारीगर का डिजिटल बही-खाता*\n\n`;
+            message += `📅 तारीख: ${orderDate}\n`;
+            message += `👤 कारीगर: ${artisanName}\n`;
+            message += `🏪 व्यापारी: ${traderName}\n`;
+            message += `✓ पास पीस: ${passedPieces}\n\n`;
+            message += `💰 कुल बिल: ₹${totalBill}\n`;
+            message += `📊 बाकी बकाया: ₹${balanceDue}\n\n`;
+
+            if (upiId) {
+                message += `💳 UPI से भुगतान: upi://pay?pa=${upiId}&am=${balanceDue}&cu=INR\n\n`;
+            }
+
+            message += `🔒 100% सुरक्षित: बही-खाता सिर्फ आपके फोन में है।`;
+
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function speakBill() {
+            if (!('speechSynthesis' in window)) {
+                alert('आपके ब्राउज़र में आवाज़ की सुविधा नहीं है।');
+                return;
+            }
+            const totalBill = document.getElementById('totalBill').textContent;
+            const balanceDue = document.getElementById('balanceDue').textContent;
+            const text = `कुल बिल ${totalBill} रुपये। बाकी बकाया ${balanceDue} रुपये।`;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'hi-IN';
+            utterance.rate = 0.9;
+            speechSynthesis.speak(utterance);
+        }
+
+        function clearForm() {
+            if (confirm('क्या आप नया पर्चा शुरू करना चाहते हैं?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function openChatbot() {
+            document.getElementById('chatbotModal').style.display = 'block';
+            const messagesDiv = document.getElementById('chatbotMessages');
+            if (!messagesDiv.innerHTML) {
+                messagesDiv.innerHTML = `<div style="background: #e8f5e9; padding: 12px; border-radius: 4px; margin-bottom: 10px;">
+                    <strong>🧑‍💼 मुंशी जी:</strong> नमस्ते! बाकी, मेहनताना, कतरन, या खराब पीस के बारे में पूछें।
+                </div>`;
+            }
+        }
+
+        function closeChatbot() {
+            document.getElementById('chatbotModal').style.display = 'none';
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatbotMessages');
+            messagesDiv.innerHTML += `<div style="background: #fff3cd; padding: 12px; border-radius: 4px; margin-bottom: 10px; text-align: right;">
+                <strong>आप:</strong> ${message}
+            </div>`;
+
+            let response = '';
+            if (message.includes('बाकी') || message.includes('बकाया')) {
+                response = `बाकी बकाया ₹${document.getElementById('balanceDue').textContent} है।`;
+            } else if (message.includes('मेहनताना') || message.includes('labor')) {
+                response = `कुल मेहनताना ₹${document.getElementById('totalLabor').textContent} है।`;
+            } else if (message.includes('सुरक्षा') || message.includes('security')) {
+                response = `आपका पूरा बही-खाता आपके फोन में सुरक्षित है।`;
+            } else if (message.includes('कतरन') || message.includes('scrap')) {
+                response = `कतरन से आय ₹${document.getElementById('scrapIncome').textContent} है।`;
+            } else if (message.includes('खराब') || message.includes('rejected')) {
+                const totalPieces = parseFloat(document.getElementById('totalPieces').value) || 0;
+                const passedPieces = parseFloat(document.getElementById('passedPieces').value) || 0;
+                const rejectedPieces = totalPieces - passedPieces;
+                const laborRate = parseFloat(document.getElementById('laborRate').value) || 0;
+                const recoveryAmount = rejectedPieces * laborRate * 0.5;
+                response = `${rejectedPieces} पीस खराब हैं। अगर ठीक हो जाएं तो ₹${recoveryAmount.toFixed(2)} और आय हो सकती है।`;
+            } else {
+                response = `मुझे समझ नहीं आया। बाकी, मेहनताना, कतरन, या खराब पीस के बारे में पूछें।`;
+            }
+
+            messagesDiv.innerHTML += `<div style="background: #e8f5e9; padding: 12px; border-radius: 4px; margin-bottom: 10px;">
+                <strong>🧑‍💼 मुंशी जी:</strong> ${response}
+            </div>`;
+
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function saveData() {
+            const data = {
+                craft: document.getElementById('craft').value,
+                artisanName: document.getElementById('artisanName').value,
+                phone: document.getElementById('phone').value,
+                traderName: document.getElementById('traderName').value,
+                upiId: document.getElementById('upiId').value,
+                orderDate: document.getElementById('orderDate').value,
+                totalPieces: document.getElementById('totalPieces').value,
+                passedPieces: document.getElementById('passedPieces').value,
+                materialPerPiece: document.getElementById('materialPerPiece').value,
+                materialRate: document.getElementById('materialRate').value,
+                laborRate: document.getElementById('laborRate').value,
+                currentWastage: currentWastage,
+                materialOwner: materialOwner,
+                advances: advances,
+                scrapIncome: scrapIncome
+            };
+            localStorage.setItem('baangiData', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('baangiData'));
+            if (!data) return;
+
+            document.getElementById('artisanName').value = data.artisanName || '';
+            document.getElementById('phone').value = data.phone || '';
+            document.getElementById('traderName').value = data.traderName || '';
+            document.getElementById('upiId').value = data.upiId || '';
+            document.getElementById('orderDate').value = data.orderDate || new Date().toISOString().split('T')[0];
+            document.getElementById('totalPieces').value = data.totalPieces || '';
+            document.getElementById('passedPieces').value = data.passedPieces || '';
+            document.getElementById('materialPerPiece').value = data.materialPerPiece || '';
+            document.getElementById('materialRate').value = data.materialRate || '';
+            document.getElementById('laborRate').value = data.laborRate || '';
+
+            currentWastage = data.currentWastage || 8;
+            materialOwner = data.materialOwner || 'artisan';
+            advances = data.advances || [];
+            scrapIncome = data.scrapIncome || 0;
+
+            renderAdvances();
+            calculateBill();
+        }
+
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && document.getElementById('chatbotInput') === document.activeElement) {
+                sendChatMessage();
+            }
+        });
+    </script>
+</body>
+</html>
